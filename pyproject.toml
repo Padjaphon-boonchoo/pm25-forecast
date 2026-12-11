@@ -1,0 +1,47 @@
+[project]
+name = "pm25-forecast"
+version = "0.1.0"
+description = "Next-day PM2.5 forecasts for 12 Thai provinces: gradient-boosted model served with FastAPI"
+readme = "README.md"
+authors = [
+    { name = "Padjaphon Boonchoo", email = "367748504+Padjaphon-boonchoo@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.167.0",
+    "joblib>=1.6.0",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "requests>=2.34.2",
+    "scikit-learn>=1.10.0",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[project.scripts]
+pm25-fetch = "pm25_forecast.data:main"
+pm25-train = "pm25_forecast.train:main"
+
+[build-system]
+requires = ["uv_build>=0.11.21,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "jupyter>=1.1.1",
+    "matplotlib>=3.11.2",
+    "nbconvert>=7.18.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
