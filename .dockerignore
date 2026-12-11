@@ -1,0 +1,12 @@
+.venv
+.git
+.github
+.ruff_cache
+.pytest_cache
+__pycache__
+data
+notebooks
+docs
+tests
+models/*.parquet
+models/metrics.json
