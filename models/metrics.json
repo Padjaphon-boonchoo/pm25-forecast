@@ -1,0 +1,417 @@
+{
+  "created_at": "2026-12-11T09:28:32+00:00",
+  "split": {
+    "train_end": "2025-06-30",
+    "valid_end": "2025-12-31",
+    "test_start": "2026-01-01",
+    "test_end": "2026-12-10",
+    "rows": {
+      "train": 12648,
+      "valid": 2208,
+      "test": 4128
+    }
+  },
+  "selected": {
+    "log_target": true,
+    "use_blh": true,
+    "learning_rate": 0.03,
+    "max_leaf_nodes": 15,
+    "l2": 0.0,
+    "valid_mae": 2.2473
+  },
+  "features": [
+    "pm_lag0",
+    "pm_lag1",
+    "pm_lag2",
+    "pm_lag6",
+    "pm_evening",
+    "pm_mean3",
+    "pm_mean7",
+    "pm_std7",
+    "pm_change1",
+    "temp_next",
+    "rh_next",
+    "precip_next",
+    "wind_next",
+    "pressure_next",
+    "cloud_next",
+    "blh_next",
+    "wind_dir_next_sin",
+    "wind_dir_next_cos",
+    "precip_today",
+    "wind_today",
+    "blh_today",
+    "pressure_change",
+    "doy_sin",
+    "doy_cos",
+    "weekday_next",
+    "province"
+  ],
+  "test": {
+    "Persistence (tomorrow = today)": {
+      "mae": 3.7789,
+      "rmse": 5.6853,
+      "r2": 0.7893,
+      "exceedance_precision": 0.7256,
+      "exceedance_recall": 0.7283,
+      "exceedance_f1": 0.7269,
+      "mae_skill_vs_persistence": 0.0
+    },
+    "7-day average": {
+      "mae": 4.447,
+      "rmse": 6.658,
+      "r2": 0.7111,
+      "exceedance_precision": 0.7222,
+      "exceedance_recall": 0.6377,
+      "exceedance_f1": 0.6774,
+      "mae_skill_vs_persistence": -0.1768
+    },
+    "Climatology (province \u00d7 month)": {
+      "mae": 5.9773,
+      "rmse": 8.9513,
+      "r2": 0.4778,
+      "exceedance_precision": 0.3597,
+      "exceedance_recall": 0.3434,
+      "exceedance_f1": 0.3514,
+      "mae_skill_vs_persistence": -0.5817
+    },
+    "Ridge regression": {
+      "mae": 3.6833,
+      "rmse": 6.325,
+      "r2": 0.7393,
+      "exceedance_precision": 0.8028,
+      "exceedance_recall": 0.6453,
+      "exceedance_f1": 0.7155,
+      "mae_skill_vs_persistence": 0.0253
+    },
+    "Gradient boosting": {
+      "mae": 2.856,
+      "rmse": 4.2617,
+      "r2": 0.8816,
+      "exceedance_precision": 0.8222,
+      "exceedance_recall": 0.6981,
+      "exceedance_f1": 0.7551,
+      "mae_skill_vs_persistence": 0.2442
+    }
+  },
+  "test_by_province": [
+    {
+      "province": "Bangkok",
+      "model_mae": 3.71,
+      "persistence_mae": 5.25
+    },
+    {
+      "province": "Chiang Mai",
+      "model_mae": 3.15,
+      "persistence_mae": 4.15
+    },
+    {
+      "province": "Chiang Rai",
+      "model_mae": 3.14,
+      "persistence_mae": 4.17
+    },
+    {
+      "province": "Nan",
+      "model_mae": 2.62,
+      "persistence_mae": 3.69
+    },
+    {
+      "province": "Phitsanulok",
+      "model_mae": 3.42,
+      "persistence_mae": 4.21
+    },
+    {
+      "province": "Khon Kaen",
+      "model_mae": 3.37,
+      "persistence_mae": 4.16
+    },
+    {
+      "province": "Nakhon Ratchasima",
+      "model_mae": 2.82,
+      "persistence_mae": 3.68
+    },
+    {
+      "province": "Ubon Ratchathani",
+      "model_mae": 3.48,
+      "persistence_mae": 4.28
+    },
+    {
+      "province": "Chonburi",
+      "model_mae": 2.79,
+      "persistence_mae": 3.79
+    },
+    {
+      "province": "Rayong",
+      "model_mae": 2.19,
+      "persistence_mae": 2.99
+    },
+    {
+      "province": "Songkhla",
+      "model_mae": 1.95,
+      "persistence_mae": 2.79
+    },
+    {
+      "province": "Phuket",
+      "model_mae": 1.65,
+      "persistence_mae": 2.19
+    }
+  ],
+  "grid": [
+    {
+      "log_target": true,
+      "use_blh": true,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15,
+      "l2": 0.0,
+      "valid_mae": 2.2473
+    },
+    {
+      "log_target": true,
+      "use_blh": true,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 31,
+      "l2": 1.0,
+      "valid_mae": 2.2589
+    },
+    {
+      "log_target": true,
+      "use_blh": true,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 31,
+      "l2": 1.0,
+      "valid_mae": 2.2625
+    },
+    {
+      "log_target": true,
+      "use_blh": true,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15,
+      "l2": 1.0,
+      "valid_mae": 2.278
+    },
+    {
+      "log_target": true,
+      "use_blh": true,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 15,
+      "l2": 0.0,
+      "valid_mae": 2.2818
+    },
+    {
+      "log_target": true,
+      "use_blh": true,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 31,
+      "l2": 0.0,
+      "valid_mae": 2.2859
+    },
+    {
+      "log_target": true,
+      "use_blh": true,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 31,
+      "l2": 0.0,
+      "valid_mae": 2.2881
+    },
+    {
+      "log_target": true,
+      "use_blh": false,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 31,
+      "l2": 0.0,
+      "valid_mae": 2.3044
+    },
+    {
+      "log_target": true,
+      "use_blh": false,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15,
+      "l2": 0.0,
+      "valid_mae": 2.3131
+    },
+    {
+      "log_target": true,
+      "use_blh": false,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 31,
+      "l2": 1.0,
+      "valid_mae": 2.3135
+    },
+    {
+      "log_target": true,
+      "use_blh": false,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 31,
+      "l2": 1.0,
+      "valid_mae": 2.3212
+    },
+    {
+      "log_target": true,
+      "use_blh": true,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 15,
+      "l2": 1.0,
+      "valid_mae": 2.3216
+    },
+    {
+      "log_target": true,
+      "use_blh": false,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 15,
+      "l2": 1.0,
+      "valid_mae": 2.3246
+    },
+    {
+      "log_target": true,
+      "use_blh": false,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 31,
+      "l2": 0.0,
+      "valid_mae": 2.334
+    },
+    {
+      "log_target": false,
+      "use_blh": true,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 31,
+      "l2": 1.0,
+      "valid_mae": 2.3376
+    },
+    {
+      "log_target": true,
+      "use_blh": false,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15,
+      "l2": 1.0,
+      "valid_mae": 2.3384
+    },
+    {
+      "log_target": true,
+      "use_blh": false,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 15,
+      "l2": 0.0,
+      "valid_mae": 2.3533
+    },
+    {
+      "log_target": false,
+      "use_blh": true,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 31,
+      "l2": 0.0,
+      "valid_mae": 2.3635
+    },
+    {
+      "log_target": false,
+      "use_blh": true,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 31,
+      "l2": 1.0,
+      "valid_mae": 2.3687
+    },
+    {
+      "log_target": false,
+      "use_blh": true,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 15,
+      "l2": 1.0,
+      "valid_mae": 2.371
+    },
+    {
+      "log_target": false,
+      "use_blh": true,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15,
+      "l2": 1.0,
+      "valid_mae": 2.3737
+    },
+    {
+      "log_target": false,
+      "use_blh": false,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 31,
+      "l2": 1.0,
+      "valid_mae": 2.3737
+    },
+    {
+      "log_target": false,
+      "use_blh": true,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 31,
+      "l2": 0.0,
+      "valid_mae": 2.3791
+    },
+    {
+      "log_target": false,
+      "use_blh": false,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 31,
+      "l2": 0.0,
+      "valid_mae": 2.3808
+    },
+    {
+      "log_target": false,
+      "use_blh": true,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15,
+      "l2": 0.0,
+      "valid_mae": 2.3826
+    },
+    {
+      "log_target": false,
+      "use_blh": true,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 15,
+      "l2": 0.0,
+      "valid_mae": 2.3947
+    },
+    {
+      "log_target": false,
+      "use_blh": false,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 31,
+      "l2": 1.0,
+      "valid_mae": 2.401
+    },
+    {
+      "log_target": false,
+      "use_blh": false,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 15,
+      "l2": 1.0,
+      "valid_mae": 2.4046
+    },
+    {
+      "log_target": false,
+      "use_blh": false,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 15,
+      "l2": 0.0,
+      "valid_mae": 2.4081
+    },
+    {
+      "log_target": false,
+      "use_blh": false,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 31,
+      "l2": 0.0,
+      "valid_mae": 2.4081
+    },
+    {
+      "log_target": false,
+      "use_blh": false,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15,
+      "l2": 1.0,
+      "valid_mae": 2.4113
+    },
+    {
+      "log_target": false,
+      "use_blh": false,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15,
+      "l2": 0.0,
+      "valid_mae": 2.4201
+    }
+  ]
+}
